@@ -1,414 +1,359 @@
 :root {
-  --yellow-color: yellow;
+  /* Neutral color system */
+  --color-bg: #0f0f0f;
+  --color-surface: #1a1a1a;
+  --color-surface-2: #242424;
+  --color-border: #333;
+  --color-fg: #e8e8e8;
+  --color-fg-muted: #a0a0a0;
+  --color-accent: #3b82f6;          /* calm blue */
+  --color-accent-hover: #60a5fa;
+  --color-success: #22c55e;
+  --color-warning: #eab308;
+  --color-danger: #ef4444;
+
+  /* Typography */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "SF Mono", Consolas, monospace;
+  --font-size-base: clamp(0.95rem, 0.9rem + 0.2vw, 1.05rem);
+  --line-height: 1.6;
+
+  /* Layout */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --space-xs: 0.35rem;
+  --space-sm: 0.65rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+
+  /* Motion */
+  --transition: 160ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  color-scheme: dark;
+}
+
+/* Reset & base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 body {
-  background-color: black;
-  background-image: url("/html/img/galaxy-animated.gif");
-  background-attachment: fixed;
-  font-family: "Comic Sans MS", "Chalkboard SE-Regular", "Chalkboard", "Comic Neue", Tahoma, sans-serif;
-  font-size: 15pt;
-  color: snow;
-}
-
-/*
- I'm using CSS specificity here, restricting this selector to only the blockquote element,
- just to tinker with it and see how it works, which I understand now...since I tested it.
- I didn't know about this approach before..
- Learned something new tonight 5/2/2025.
- In busy repos, this could help avoid unintended styling on other elements.
- */
-blockquote.markdown-style-quote {
-  border-left: 4px solid snow;
-  padding-left: 1em;
-  margin-left: 0;
-}
-
-.yellowFont {
-  color: var(--yellow-color);
-}
-
-.yellowFont:hover {
-  color: var(--yellow-color);
-}
-
-.yellowFont:active {
-  color: var(--yellow-color);
-}
-
-.yellowFont:visited {
-  color: var(--yellow-color);
-}
-
-pre {
-  font-family: monospace, "Courier New", Courier;
   margin: 0;
+  min-height: 100dvh;
+  background-color: var(--color-bg);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height);
+  color: var(--color-fg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-.sections {
-  color: #aaff00;
-  font-weight: bold;
+/* Typography */
+h1, h2, h3 {
+  color: var(--color-fg);
+  line-height: 1.25;
+  text-wrap: balance;
+  margin-block: 1.2em 0.5em;
 }
 
-.orangeFont {
-  color: orange;
+h1 { font-size: clamp(1.75rem, 1.5rem + 1.2vw, 2.4rem); font-weight: 700; }
+h2 { font-size: clamp(1.35rem, 1.2rem + 0.6vw, 1.75rem); font-weight: 650; }
+h3 { font-size: 1.2rem; font-weight: 600; }
+
+p {
+  margin-block: 0 1em;
+  max-width: 65ch;
 }
 
-.brownFont {
-  color: brown;
-}
-
-.arrow {
-  font-family: Tahoma, sans-serif;
-}
-
-#white-music-note {
-  background-color: white;
-  padding: 0;
-}
-#maintenance-note {
-  color: yellow;
-}
-
-#page-404-error {
-  text-align: center;
-}
-
-h1,
-h2 {
-  color: snow;
-}
-
-a:link {
+/* Links */
+a {
+  color: var(--color-accent);
   text-decoration: none;
-  color: hotpink;
-}
-
-a:visited {
-  text-decoration: none;
-  color: hotpink;
+  text-underline-offset: 0.18em;
+  transition: color var(--transition);
 }
 
 a:hover {
+  color: var(--color-accent-hover);
   text-decoration: underline;
-  color: hotpink;
 }
 
-a:active {
-  text-decoration: underline;
-  color: hotpink;
+a:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 2px;
 }
 
-#video-embedded {
-  width: 480px;
-  height: 270px;
-  margin-top: 10px;
-  overflow: hidden;
-  position: relative;
-  border: 2px solid snow;
-  border-radius: 10px;
+/* Site map keeps classic browser colors if desired */
+#site-map a {
+  color: #60a5fa;
 }
 
-#video-embedded:hover {
-  border-color: hotpink;
+#site-map a:visited {
+  color: #a78bfa;
 }
 
-#video-embedded video {
-  border-radius: inherit;
-
-  width: inherit;
-  height: inherit;
-  opacity: 0.5;
+/* Utility colors (kept for existing class names) */
+.yellowFont,
+#maintenance-note {
+  color: var(--color-warning);
 }
 
-#video-embedded video:hover {
-  opacity: 1;
+.orangeFont {
+  color: #fb923c;
 }
 
-.control-unit {
-  border: 2px solid snow;
-  background-color: #000;
-  border-radius: 10px;
-  width: 480px;
-  height: 270px;
+.brownFont {
+  color: #a16207;
 }
 
-.control-unit video {
-  border-radius: inherit;
-  width: inherit;
-  height: inherit;
+.sections {
+  color: var(--color-fg);
+  font-weight: 600;
 }
 
-@keyframes scroll-left {
-  0% {
-    transform: translate3d(1%, 0, 0);
-  }
-  100% {
-    transform: translate3d(-100%, 0, 0);
-  }
-}
-
-@keyframes blink {
-  0% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0;
-  }
-  100% {
-    opacity: 1;
-  }
-}
-
-.blinking-text {
-  animation: blink 3s infinite;
+.arrow {
+  font-family: var(--font-sans);
 }
 
 .italic {
   font-style: italic;
 }
 
-.bounce {
-  display: inline-block;
-  animation: bounce 3s ease infinite;
+/* Blockquote */
+blockquote.markdown-style-quote {
+  border-inline-start: 3px solid var(--color-border);
+  padding-inline-start: 1.1em;
+  margin-inline: 0;
+  color: var(--color-fg-muted);
 }
 
-@keyframes bounce {
-  0%,
-  20%,
-  50%,
-  80%,
-  100% {
-    transform: translateY(0);
+/* Code */
+pre {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  margin: 0;
+  overflow-x: auto;
+  background: var(--color-surface);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+}
+
+/* Video containers */
+#video-embedded,
+.control-unit {
+  width: min(480px, 100%);
+  aspect-ratio: 16 / 9;
+  height: auto;
+  margin-block-start: var(--space-md);
+  overflow: hidden;
+  position: relative;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: #000;
+  transition: border-color var(--transition);
+}
+
+#video-embedded:hover,
+#video-embedded:focus-within {
+  border-color: var(--color-accent);
+}
+
+#video-embedded video,
+.control-unit video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+  opacity: 0.85;
+  transition: opacity var(--transition);
+}
+
+#video-embedded video:hover,
+#video-embedded:focus-within video {
+  opacity: 1;
+}
+
+/* Animations – only if motion is allowed */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.3; }
   }
-  40% {
-    transform: translateY(-30px);
+
+  @keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-12px); }
+    60% { transform: translateY(-6px); }
   }
-  60% {
-    transform: translateY(-15px);
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50%      { transform: scale(1.04); opacity: 0.85; }
+  }
+
+  .blinking-text {
+    animation: blink 2.8s infinite;
+  }
+
+  .bounce {
+    display: inline-block;
+    animation: bounce 2.8s ease infinite;
+  }
+
+  .pulse {
+    display: inline-block;
+    animation: pulse 2s ease-in-out infinite;
   }
 }
 
-.pulse {
-  display: inline-block;
-  animation: pulse 2s infinite;
+/* Guestbook */
+.guestbook {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  margin-block-start: var(--space-xl);
+  width: min(80%, 40rem);
+  margin-inline: auto;
 }
 
-@keyframes pulse {
-  0% {
-    transform: scale(1);
-    opacity: 1;
-  }
-  50% {
-    transform: scale(1.1);
-    opacity: 0.7;
-  }
-  100% {
-    transform: scale(1);
-    opacity: 1;
-  }
+.guestbook h2,
+.guestbook h3 {
+  color: var(--color-fg);
+  margin-top: 0;
 }
 
-#site-map a {
-  color: #0000ee;
+.guestbook-entry {
+  background-color: var(--color-surface-2);
+  padding: var(--space-md);
+  margin-block-end: var(--space-md);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  color: var(--color-fg);
+}
+
+.guestbook-input {
+  width: 100%;
+  max-width: 90%;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  color: var(--color-fg);
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  padding: 0.7rem 0.9rem;
+  margin-block-end: var(--space-sm);
+  border-radius: var(--radius-sm);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.guestbook-input:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 25%, transparent);
+}
+
+.guestbook-input[readonly] {
+  background-color: var(--color-bg) !important;
+  opacity: 0.85;
+}
+
+.guestbook-input[readonly]::placeholder {
+  color: var(--color-fg-muted);
+  opacity: 1;
+}
+
+.guestbook-author-link {
+  font-size: 0.9rem;
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.guestbook-author-link:hover {
   text-decoration: underline;
 }
-#site-map a:visited {
-  color: #551a8b;
+
+/* Buttons */
+.guestbook-btn-submit:disabled,
+.guestbook-btn-clear:disabled {
+  border: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.65rem 1.2rem;
+  margin-block-start: var(--space-sm);
+  border-radius: var(--radius-sm);
+  cursor: not-allowed;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  opacity: 0.7;
 }
 
-@keyframes colorShift {
-  0% {
-    color: hotpink;
-  }
-  50% {
-    color: snow;
-  }
-  100% {
-    color: hotpink;
-  }
+.guestbook-btn-submit:disabled {
+  background-color: var(--color-accent);
+  color: white;
 }
 
-@keyframes colorShiftUSA {
-  25% {
-    color: red;
-  }
-  50% {
-    color: snow;
-  }
-  75% {
-    color: blue;
-  }
+.guestbook-btn-clear:disabled {
+  background-color: #404040;
+  color: var(--color-fg);
 }
 
-.color-shift-usa {
-  animation: colorShiftUSA 5s infinite ease-in-out;
-}
-
-#guestbook {
-  text-decoration: none;
-  animation: colorShift 5s infinite ease-in-out;
-}
-
-#guestbook:hover {
-  text-decoration: underline;
-}
-
-#guestbook:active {
-  text-decoration: underline;
-}
-
-.weather-page {
-  background-image: url("../html/img/nv-flag.png");
-  background-repeat: no-repeat;
-  background-size: 200px;
-  background-position: center;
-  background-attachment: fixed;
-}
-
+/* Page-specific backgrounds (now subtle / removed decorative images) */
+.weather-page,
 .design-page {
-  background-image: url("../html/img/shiba.jpg");
-  background-repeat: no-repeat;
-  background-size: 1055px;
-  background-position: top left;
-  background-attachment: fixed;
-  padding-bottom: 200px;
+  background-image: none;
+  background-color: var(--color-bg);
 }
 
-/*.work-style-page {
-  background-image: url("../html/img/tahoe-atv.jpg");
-  background-repeat: no-repeat;
-  background-size: 1030px;
-  background-position: top left;
-  background-attachment: fixed;
-}*/
-
+/* Transparent overlay */
 .transparent-page-overlay {
   position: relative;
-  padding: 20px;
-  background-color: rgba(0, 0, 0, 0.5); /* overlay tint */
-  color: white;
-  width: 1000px;
-  border-radius: 10px;
+  padding: var(--space-lg);
+  background-color: rgb(15 15 15 / 0.75);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--color-fg);
+  width: min(1000px, 100%);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
   overflow: hidden;
 }
 
 .bg-video {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%; /* fills overlay width */
-  height: 100%; /* fills overlay height */
-  object-fit: cover; /* cover the box nicely */
-  z-index: -1; /* behind text */
-  border-radius: 10px; /* match overlay corners */
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  border-radius: inherit;
+  opacity: 0.4;
 }
 
-/*.transparent-page-overlay {
-  padding: 20px;
-  background-color: rgba(0, 0, 0, 0.5);
-  color: white;
-  width: 1000px;
-  border-radius: 10px;
-}*/
-
-.guestbook-btn-submit:disabled {
-  background-color: hotpink;
-  color: snow;
-  border: none;
-  font-size: 16px;
-  padding: 10px 20px;
-  margin-top: 10px;
-  border-radius: 5px;
-  cursor: not-allowed;
-  text-transform: uppercase;
+/* Misc */
+#white-music-note {
+  background-color: white;
+  padding: 0;
+  border-radius: 2px;
 }
 
-.guestbook-btn-clear:disabled {
-  background-color: darkgray;
-  color: snow;
-  border: none;
-  font-size: 16px;
-  padding: 10px 20px;
-  margin-top: 10px;
-  border-radius: 5px;
-  cursor: not-allowed;
-  text-transform: uppercase;
+#page-404-error {
+  text-align: center;
+  padding-block: var(--space-xl);
 }
 
-.guestbook-entry {
-  background-color: #333;
-  padding: 10px;
-  margin-bottom: 20px;
-  border-radius: 5px;
-  border: 1px dashed hotpink;
-  color: #aaff00;
-}
-
-.guestbook h2,
-.guestbook h3 {
-  color: hotpink;
-  text-shadow:
-    0 0 10px hotpink,
-    0 0 20px hotpink;
-}
-
-.guestbook {
-  background-color: #222;
-  border: 2px solid snow;
-  padding: 20px;
-  margin-top: 30px;
-  width: 80%;
-  margin-left: left;
-  margin-right: auto;
-}
-
-.guestbook-input {
-  width: 90%;
-  background-color: black;
-  border: 1px solid hotpink;
-  color: snow;
-  font-family: "Courier New", monospace;
-  font-size: 14px;
-  padding: 10px;
-  margin-bottom: 10px;
-  border-radius: 5px;
-}
-
-.guestbook-input[readonly]::placeholder {
-  color: snow;
-  opacity: 1;
-}
-
-.guestbook-input[readonly] {
-  background-color: black !important;
-}
-
-.guestbook-author-link {
-  font-size: 14px;
-  color: hotpink;
-  text-decoration: none;
-  font-weight: bold;
-}
-
-.guestbook-author-link:hover {
-  color: hotpink;
-  text-decoration: underline;
-}
-
-.guestbook-author-link:active {
-  color: hotpink;
-}
-
-/* 
-  Sentry User Feedback Widget Configuration Guide:
-  https://docs.sentry.io/platforms/javascript/user-feedback/configuration/
-*/
+/* Sentry feedback widget – neutral */
 #sentry-feedback {
-  --background: snow;
-  --foreground: black;
-  --font-family: "Comic Sans MS", "Chalkboard SE-Regular", "Chalkboard", "Comic Neue", Tahoma, sans-serif;
-  --accent-background: hotpink;
-  --success-color: black;
-  --error-color: black;
+  --background: #f8f8f8;
+  --foreground: #111;
+  --font-family: var(--font-sans);
+  --accent-background: var(--color-accent);
+  --success-color: var(--color-success);
+  --error-color: var(--color-danger);
 }
